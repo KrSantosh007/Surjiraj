@@ -1,4 +1,4 @@
-import { EventService } from '../types';
+import type { EventService } from '../types/index.ts';
 
 export const EVENT_SERVICES: EventService[] = [
   {

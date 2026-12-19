@@ -1,4 +1,4 @@
-import { Venue } from '../types';
+import type { Venue } from '../types/index.ts';
 
 export const VENUES: Venue[] = [
   {

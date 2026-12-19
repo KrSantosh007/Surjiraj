@@ -678,7 +678,7 @@ var DEFAULT_SITE_SETTINGS = {
   contactEmail: "info@surziraj.com",
   address: "123 Celebration Road, Near Royal Enclave, Your City, India",
   businessHours: "Mon - Sun: 9:00 AM - 9:00 PM",
-  logoUrl: "/uploads/surjiraj_logo_transparent.png",
+  logoUrl: "/branding/surjiraj_logo_transparent.png",
   headerSubBrand: "Marriage Lawn",
   showBrandNameInHeader: false,
   showSubBrandInHeader: false,
@@ -1239,8 +1239,16 @@ function createSeedStore() {
 var storeCache = createSeedStore();
 var writeQueue = Promise.resolve();
 async function ensureDirectories() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  } catch {
+    DATA_DIR = "/tmp/surziraj-data";
+    STORE_PATH = path.resolve(DATA_DIR, "store.json");
+    UPLOADS_DIR = "/tmp/surziraj-uploads";
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  }
 }
 async function seedBundledAssetsIfMissing() {
   const targetLogo = path.resolve(UPLOADS_DIR, "surjiraj_logo_transparent.png");
@@ -2888,12 +2896,15 @@ async function createApp(options = {}) {
   return app;
 }
 async function startServer() {
+  const hasBuiltDist = fsSync.existsSync(path.resolve(PROJECT_ROOT, "dist", "index.html"));
+  const isDevLifecycle = process.env.npm_lifecycle_event === "dev";
+  const useStaticProd = IS_PROD || hasBuiltDist && !isDevLifecycle;
   const app = await createApp({
-    enableVite: !IS_PROD && !IS_NETLIFY,
-    serveStatic: IS_PROD && !IS_NETLIFY
+    enableVite: !useStaticProd && !IS_NETLIFY,
+    serveStatic: useStaticProd && !IS_NETLIFY
   });
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`SurziRaj server running on http://localhost:${PORT}`);
+    console.log(`SurziRaj server running on http://localhost:${PORT} (mode=${useStaticProd ? "prod" : "dev"})`);
   });
 }
 var isDirectEntry = !IS_NETLIFY && Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.resolve(__filename);

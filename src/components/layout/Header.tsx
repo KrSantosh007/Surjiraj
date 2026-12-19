@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useBooking } from '../../context/BookingContext';
 import {
   Calendar,
@@ -61,6 +62,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
 
+  const actionsRef = useRef<HTMLDivElement | null>(null);
+
   const userInitials = (user.name || 'U')
     .split(/\s+/)
     .map((w) => w[0] || '')
@@ -71,20 +74,59 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
   const handleSignOut = async () => {
     setMobileMenuOpen(false);
     setUserDropdownOpen(false);
+    setAccountDropdownOpen(false);
     setNotifDropdownOpen(false);
     await logoutUser();
     onNavigate('home');
   };
+
+  // Close dropdowns on outside click / tap (avoids fixed overlay trapped inside backdrop-blur header)
+  useEffect(() => {
+    const anyDropdownOpen = userDropdownOpen || accountDropdownOpen || notifDropdownOpen;
+    if (!anyDropdownOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (actionsRef.current && !actionsRef.current.contains(event.target as Node)) {
+        setUserDropdownOpen(false);
+        setAccountDropdownOpen(false);
+        setNotifDropdownOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [userDropdownOpen, accountDropdownOpen, notifDropdownOpen]);
+
+  // Close menu/dropdowns on Escape key & auto-close drawer when resizing to desktop
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setUserDropdownOpen(false);
+        setAccountDropdownOpen(false);
+        setNotifDropdownOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [mobileMenuOpen]);
 
@@ -178,15 +220,22 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
       </div>
 
       {/* Main navigation row */}
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 h-16 sm:h-20">
           {/* LEFT SIDE: Hamburger menu icon positioned on the LEFT side of Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
             {/* Hamburger button (visible on mobile and tablet) */}
             <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFF2F2] hover:bg-[#FFE6E6] active:bg-[#FCD8D8] text-[#7A1020] border border-[#7A1020]/25 transition-all shadow-2xs shrink-0 focus:outline-hidden"
+              type="button"
+              onClick={() => {
+                setUserDropdownOpen(false);
+                setAccountDropdownOpen(false);
+                setNotifDropdownOpen(false);
+                setMobileMenuOpen(true);
+              }}
+              className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF2F2] hover:bg-[#FFE6E6] active:bg-[#FCD8D8] text-[#7A1020] border border-[#7A1020]/25 transition-all shadow-2xs shrink-0 focus:outline-hidden"
               aria-label="Open Navigation Menu"
+              aria-expanded={mobileMenuOpen}
               title="Open Navigation Menu"
             >
               <Menu className="w-5 h-5 text-[#7A1020]" />
@@ -194,16 +243,17 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
 
             {/* Logo */}
             <button
+              type="button"
               onClick={() => handleNavClick('home')}
               aria-label={brandName || 'Home'}
-              className="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-hidden min-w-0 py-1"
+              className="flex items-center gap-2 sm:gap-3 text-left group focus:outline-hidden min-w-0 py-1"
             >
               {logoUrl ? (
                 <SafeImage
                   src={logoUrl}
                   alt={brandName || 'Surjiraj Marriage Lawn'}
                   fallbackLabel={brandInitials}
-                  className="h-12 sm:h-14 lg:h-[68px] w-auto max-w-[180px] sm:max-w-[220px] object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
+                  className="h-10 sm:h-14 lg:h-[68px] w-auto max-w-[116px] sm:max-w-[200px] lg:max-w-[220px] object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
                 />
               ) : (
                 <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#7A1020] via-[#5A0815] to-[#3B0B12] border-2 border-[#C99A3A] flex items-center justify-center shadow-xs shrink-0">
@@ -260,12 +310,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
           </nav>
 
           {/* RIGHT SIDE: Action buttons, Notifications, and User Dropdown Menu */}
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <div ref={actionsRef} className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             {/* Search icon trigger */}
             <button
+              type="button"
               onClick={() => (onOpenSearch ? onOpenSearch() : handleNavClick('venues'))}
               title="Search Venues & Availability"
-              className="p-2 text-stone-600 hover:text-[#7A1020] hover:bg-stone-100 rounded-full transition-colors"
+              aria-label="Search Venues"
+              className="p-1.5 sm:p-2 text-stone-600 hover:text-[#7A1020] hover:bg-stone-100 rounded-full transition-colors"
             >
               <Search className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
@@ -287,12 +339,15 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
             {/* Notification bell dropdown */}
             <div className="relative">
               <button
+                type="button"
                 onClick={() => {
                   setNotifDropdownOpen(!notifDropdownOpen);
                   setUserDropdownOpen(false);
+                  setAccountDropdownOpen(false);
                 }}
                 title="Notifications"
-                className="p-2 text-stone-600 hover:text-[#7A1020] hover:bg-stone-100 rounded-full transition-colors relative"
+                aria-label="Notifications"
+                className="p-1.5 sm:p-2 text-stone-600 hover:text-[#7A1020] hover:bg-stone-100 rounded-full transition-colors relative"
               >
                 <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
                 {unreadNotifsCount > 0 && (
@@ -300,29 +355,22 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
                 )}
               </button>
 
-              {/* Notification dropdown modal overlay to close when clicked outside */}
               {notifDropdownOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-45"
-                    onClick={() => setNotifDropdownOpen(false)}
-                  />
-                  <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-xl shadow-xl border border-stone-200 py-2 z-50">
-                    <div className="px-4 py-2 border-b border-stone-100 flex items-center justify-between">
-                      <span className="text-sm font-semibold text-stone-800">Notifications</span>
-                      <span className="text-xs text-[#7A1020]">{notifications.length} updates</span>
-                    </div>
-                    <div className="max-h-64 overflow-y-auto divide-y divide-stone-100">
-                      {notifications.map((n) => (
-                        <div key={n.id} className="p-3 hover:bg-stone-50 transition-colors">
-                          <p className="text-xs font-semibold text-stone-800">{n.title}</p>
-                          <p className="text-xs text-stone-600 mt-0.5 line-clamp-2">{n.message}</p>
-                          <span className="text-[10px] text-stone-400 mt-1 block">{n.timestamp}</span>
-                        </div>
-                      ))}
-                    </div>
+                <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] sm:w-80 bg-white rounded-xl shadow-xl border border-stone-200 py-2 z-50">
+                  <div className="px-4 py-2 border-b border-stone-100 flex items-center justify-between">
+                    <span className="text-sm font-semibold text-stone-800">Notifications</span>
+                    <span className="text-xs text-[#7A1020]">{notifications.length} updates</span>
                   </div>
-                </>
+                  <div className="max-h-64 overflow-y-auto divide-y divide-stone-100">
+                    {notifications.map((n) => (
+                      <div key={n.id} className="p-3 hover:bg-stone-50 transition-colors">
+                        <p className="text-xs font-semibold text-stone-800">{n.title}</p>
+                        <p className="text-xs text-stone-600 mt-0.5 line-clamp-2">{n.message}</p>
+                        <span className="text-[10px] text-stone-400 mt-1 block">{n.timestamp}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 
@@ -366,14 +414,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
                   <ChevronDown className="w-3.5 h-3.5 text-stone-500 hidden sm:inline" />
                 </button>
 
-                {/* User Dropdown Panel & Backdrop */}
+                {/* User Dropdown Panel */}
                 {userDropdownOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-45"
-                      onClick={() => setUserDropdownOpen(false)}
-                    />
-                    <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-stone-200 py-2 z-50 divide-y divide-stone-100 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-stone-200 py-2 z-50 divide-y divide-stone-100">
                       {/* User profile brief */}
                       <div className="px-4 py-2.5 bg-stone-50/70 rounded-t-xl">
                         <div className="flex items-center gap-2.5 mb-1.5">
@@ -470,7 +513,6 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
                         </button>
                       </div>
                     </div>
-                  </>
                 )}
               </div>
             ) : (
@@ -483,50 +525,46 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
                   }}
                   aria-label="Account menu"
                   aria-expanded={accountDropdownOpen}
-                  className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs font-semibold text-[#7A1020] bg-[#FFF2F2] hover:bg-[#FDE4E4] border border-[#C99A3A]/50 transition-colors shadow-2xs"
+                  className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-semibold text-[#7A1020] bg-[#FFF2F2] hover:bg-[#FDE4E4] border border-[#C99A3A]/50 transition-colors shadow-2xs whitespace-nowrap"
                 >
-                  <User className="w-3.5 h-3.5 text-[#7A1020]" />
+                  <User className="w-3.5 h-3.5 text-[#7A1020] shrink-0" />
                   <span>Account</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#9E741E] transition-transform duration-150 ${
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#9E741E] transition-transform duration-150 ${
                       accountDropdownOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
                 {accountDropdownOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-45"
-                      onClick={() => setAccountDropdownOpen(false)}
-                    />
-                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-stone-200 py-2 z-50 divide-y divide-stone-100">
-                      <div className="px-4 py-2 bg-stone-50/70 rounded-t-xl">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#7A1020]">
-                          Account
-                        </p>
-                        <p className="text-[10px] text-stone-500">
-                          Login or create a guest account
-                        </p>
-                      </div>
-                      <div className="py-1">
-                        <button
-                          onClick={() => handleNavClick('login')}
-                          className="w-full text-left px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-[#FFF2F2] hover:text-[#7A1020] flex items-center gap-2.5 transition-colors"
-                        >
-                          <LogIn className="w-4 h-4 text-[#7A1020]" />
-                          <span>Login</span>
-                        </button>
-                        <button
-                          onClick={() => handleNavClick('register')}
-                          className="w-full text-left px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-[#FFF2F2] hover:text-[#7A1020] flex items-center gap-2.5 transition-colors"
-                        >
-                          <UserPlus className="w-4 h-4 text-[#9E741E]" />
-                          <span>Register</span>
-                        </button>
-                      </div>
+                  <div className="absolute right-0 mt-2 w-52 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-stone-200 py-2 z-50 divide-y divide-stone-100">
+                    <div className="px-4 py-2 bg-stone-50/70 rounded-t-xl">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#7A1020]">
+                        Account
+                      </p>
+                      <p className="text-[10px] text-stone-500">
+                        Login or create a guest account
+                      </p>
                     </div>
-                  </>
+                    <div className="py-1">
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick('login')}
+                        className="w-full text-left px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-[#FFF2F2] hover:text-[#7A1020] flex items-center gap-2.5 transition-colors"
+                      >
+                        <LogIn className="w-4 h-4 text-[#7A1020]" />
+                        <span>Login</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick('register')}
+                        className="w-full text-left px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-[#FFF2F2] hover:text-[#7A1020] flex items-center gap-2.5 transition-colors"
+                      >
+                        <UserPlus className="w-4 h-4 text-[#9E741E]" />
+                        <span>Register</span>
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
             )}
@@ -545,10 +583,11 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
               )}
             </button>
 
-            {/* Mobile "Book" button */}
+            {/* Mobile/Tablet "Book" button (hidden on very narrow phones to prevent header crowding; always accessible in drawer) */}
             <button
+              type="button"
               onClick={() => handleNavClick('booking-wizard')}
-              className="lg:hidden flex items-center gap-1 bg-[#7A1020] hover:bg-[#5A0815] text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow-xs active:scale-95 transition-transform shrink-0"
+              className="hidden sm:flex lg:hidden items-center gap-1 bg-[#7A1020] hover:bg-[#5A0815] text-white px-3 py-2 rounded-lg text-xs font-bold shadow-xs active:scale-95 transition-transform shrink-0"
             >
               <Calendar className="w-3.5 h-3.5 text-amber-200" />
               <span>Book</span>
@@ -557,18 +596,31 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
         </div>
       </div>
 
-      {/* LUXURY SLIDE-OVER MOBILE MENU DRAWER (Opens when clicking Hamburg Icon on left of logo) */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-start">
-          {/* Dark Backdrop Overlay */}
+      {/* LUXURY SLIDE-OVER MOBILE MENU DRAWER (Portaled to document.body to escape backdrop-blur containing block) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
+            className={`fixed inset-0 z-[100] lg:hidden flex justify-start transition-opacity duration-250 ${
+              mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+            aria-hidden={!mobileMenuOpen}
+          >
+            {/* Dark Backdrop Overlay */}
+            <div
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-250"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
 
-          {/* Slide-over Drawer Panel from the LEFT (matching the left hamburger icon) */}
-          <div className="relative w-full max-w-[320px] sm:max-w-sm bg-[#FFFDF8] h-full shadow-2xl flex flex-col z-10 border-r border-[#E8E2DA] overflow-hidden animate-in slide-in-from-left duration-250">
+            {/* Slide-over Drawer Panel from the LEFT (matching the left hamburger icon) */}
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation Menu"
+              className={`relative w-[86vw] max-w-[330px] sm:max-w-sm bg-[#FFFDF8] h-dvh max-h-dvh shadow-2xl flex flex-col z-10 border-r border-[#E8E2DA] overflow-hidden transform transition-transform duration-300 ease-out ${
+                mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+              }`}
+            >
             {/* Drawer Top Header in Royal Maroon Gradient */}
             <div className="bg-gradient-to-br from-[#3B0B12] via-[#5A0815] to-[#26050B] text-white p-5 border-b border-[#C99A3A]/40 relative shrink-0">
               <div className="flex items-center justify-between">
@@ -677,7 +729,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
             </div>
 
             {/* Scrollable Navigation Body */}
-            <div className="grow overflow-y-auto px-4 py-4 space-y-5">
+            <div className="grow overflow-y-auto overscroll-contain px-4 py-4 space-y-5">
               {/* PRIMARY NAVIGATION LINKS: Home, Venues, Catering, Event Management, Gallery, About, Contact */}
               <div>
                 <div className="flex items-center justify-between mb-2.5 px-1">
@@ -816,8 +868,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
             </div>
 
             {/* Pinned Bottom Drawer Actions */}
-            <div className="p-4 bg-white border-t border-stone-200 space-y-2 shrink-0 shadow-md">
+            <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-white border-t border-stone-200 space-y-2 shrink-0 shadow-md">
               <button
+                type="button"
                 onClick={() => handleNavClick('booking-wizard')}
                 className="w-full bg-[#7A1020] hover:bg-[#5A0815] active:bg-[#43040c] text-white py-3 rounded-xl font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
               >
@@ -828,6 +881,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
 
               {isAuthenticated && (
                 <button
+                  type="button"
                   onClick={handleSignOut}
                   className="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 py-2.5 rounded-xl font-semibold text-xs transition-colors flex items-center justify-center gap-2"
                 >
@@ -845,7 +899,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onOpenSe
               </a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );

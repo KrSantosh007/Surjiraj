@@ -1,4 +1,4 @@
-import { CateringPackage, MenuItem } from '../types';
+import type { CateringPackage, MenuItem } from '../types/index.ts';
 
 export const CATERING_PACKAGES: CateringPackage[] = [
   {

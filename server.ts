@@ -57,13 +57,13 @@ const BUNDLED_LOGO_PATH = path.resolve(
   'surjiraj_logo_transparent.png'
 );
 
-const DATA_DIR = process.env.DATA_DIR
+let DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
   : IS_NETLIFY
     ? '/tmp/surziraj-data'
     : BUNDLED_DATA_DIR;
-const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
-const UPLOADS_DIR = process.env.UPLOADS_DIR
+let STORE_PATH = path.resolve(DATA_DIR, 'store.json');
+let UPLOADS_DIR = process.env.UPLOADS_DIR
   ? path.resolve(process.env.UPLOADS_DIR)
   : IS_NETLIFY
     ? '/tmp/surziraj-uploads'
@@ -278,8 +278,16 @@ let storeCache: StoreData = createSeedStore();
 let writeQueue: Promise<void> = Promise.resolve();
 
 async function ensureDirectories(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  } catch {
+    DATA_DIR = '/tmp/surziraj-data';
+    STORE_PATH = path.resolve(DATA_DIR, 'store.json');
+    UPLOADS_DIR = '/tmp/surziraj-uploads';
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  }
 }
 
 async function seedBundledAssetsIfMissing(): Promise<void> {
@@ -2448,12 +2456,15 @@ export async function createApp(options: CreateAppOptions = {}): Promise<express
 }
 
 async function startServer(): Promise<void> {
+  const hasBuiltDist = fsSync.existsSync(path.resolve(PROJECT_ROOT, 'dist', 'index.html'));
+  const isDevLifecycle = process.env.npm_lifecycle_event === 'dev';
+  const useStaticProd = IS_PROD || (hasBuiltDist && !isDevLifecycle);
   const app = await createApp({
-    enableVite: !IS_PROD && !IS_NETLIFY,
-    serveStatic: IS_PROD && !IS_NETLIFY,
+    enableVite: !useStaticProd && !IS_NETLIFY,
+    serveStatic: useStaticProd && !IS_NETLIFY,
   });
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SurziRaj server running on http://localhost:${PORT}`);
+    console.log(`SurziRaj server running on http://localhost:${PORT} (mode=${useStaticProd ? 'prod' : 'dev'})`);
   });
 }
 
