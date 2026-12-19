@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# server.ts only loads Vite (dynamically) for local dev middleware. Keep it out of
+# the function bundle: bundling it fails on Vite's optional "@vitejs/devtools" import.
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["vite"]
+
 [[redirects]]
   from = "/uploads/surjiraj_logo_transparent.png"
   to = "/branding/surjiraj_logo_transparent.png"
