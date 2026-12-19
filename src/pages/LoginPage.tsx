@@ -1,0 +1,233 @@
+import React, { useState, useEffect } from 'react';
+import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react';
+import { useBooking } from '../context/BookingContext';
+import { useContent } from '../context/ContentContext';
+import { AuthBrandPanel } from '../components/auth/AuthBrandPanel';
+
+interface LoginPageProps {
+  prefilledEmail?: string;
+  redirectTo?: { tab: string; param?: string };
+  onNavigate: (tab: string, param?: string) => void;
+  onLoginSuccess: (payload: {
+    name: string;
+    email: string;
+    isVerified: boolean;
+    redirectTo?: { tab: string; param?: string };
+  }) => void;
+}
+
+export const LoginPage: React.FC<LoginPageProps> = ({
+  prefilledEmail = '',
+  redirectTo,
+  onNavigate,
+  onLoginSuccess,
+}) => {
+  const { loginUser, loginWithGoogle } = useBooking();
+  const { siteSettings } = useContent();
+
+  const [email, setEmail] = useState(prefilledEmail);
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (prefilledEmail) {
+      setEmail(prefilledEmail);
+    }
+  }, [prefilledEmail]);
+
+  const brandName = (siteSettings.brandName || 'Surziraj').trim();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!email.trim() || !password) {
+      setError('Please enter both your email address and password.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const loggedInUser = await loginUser(email.trim(), password);
+      onLoginSuccess({
+        name: loggedInUser.name,
+        email: loggedInUser.email,
+        isVerified: Boolean(
+          loggedInUser.isVerified && loggedInUser.verificationStatus === 'Verified'
+        ),
+        redirectTo,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to sign in. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const loggedInUser = await loginWithGoogle();
+      onLoginSuccess({
+        name: loggedInUser.name,
+        email: loggedInUser.email,
+        isVerified: Boolean(
+          loggedInUser.isVerified && loggedInUser.verificationStatus === 'Verified'
+        ),
+        redirectTo,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-[calc(100vh-140px)] bg-[#FCFAF7] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-xl border border-[#E8E2DA] overflow-hidden">
+          <AuthBrandPanel
+            badgeText="Member Login"
+            heading="Welcome Back to Your Celebrations"
+            description="Sign in to view upcoming bookings, manage saved venues, check invoices, and coordinate effortlessly with our event concierge."
+            onNavigateHome={() => onNavigate('home')}
+          />
+
+          <div className="lg:col-span-7 p-6 sm:p-10 bg-[#FFFDF8] flex flex-col justify-center">
+            <form onSubmit={handleSubmit} className="space-y-5 max-w-md w-full mx-auto">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] font-bold text-[#9E741E] mb-1">
+                  Account Access
+                </p>
+                <h2 className="font-serif text-3xl font-bold text-stone-900">Login</h2>
+                <p className="text-xs text-stone-500 mt-1">
+                  Enter your registered email and password to access your customer account.
+                </p>
+              </div>
+
+              {error && (
+                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="login-email"
+                    className="block text-xs font-bold text-stone-700 mb-1.5"
+                  >
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      id="login-email"
+                      type="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      required
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#7A1020] focus:ring-2 focus:ring-[#7A1020]/10 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label
+                      htmlFor="login-password"
+                      className="block text-xs font-bold text-stone-700"
+                    >
+                      Password
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('forgot-password', email.trim())}
+                      className="text-xs font-semibold text-[#7A1020] hover:text-[#5A0815] hover:underline"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      id="login-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
+                      required
+                      className="w-full pl-10 pr-11 py-3 bg-white border border-stone-300 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-hidden focus:border-[#7A1020] focus:ring-2 focus:ring-[#7A1020]/10 transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full bg-[#7A1020] hover:bg-[#5A0815] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-xl text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+              >
+                <span>{submitting ? 'Signing In...' : 'Login'}</span>
+                {!submitting && <ArrowRight className="w-4 h-4 text-amber-200" />}
+              </button>
+
+              <div className="flex items-center gap-3 text-[11px] text-stone-400">
+                <span className="h-px flex-1 bg-stone-200" />
+                <span>OR</span>
+                <span className="h-px flex-1 bg-stone-200" />
+              </div>
+
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => void handleGoogleLogin()}
+                className="w-full bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2.5 disabled:opacity-60"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+
+              <div className="pt-5 border-t border-stone-200 text-center space-y-1">
+                <p className="text-xs text-stone-600">
+                  New to {brandName}?{' '}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('register')}
+                    className="font-bold text-[#7A1020] hover:underline"
+                  >
+                    Register here
+                  </button>
+                </p>
+                <p className="text-[11px] text-stone-400">
+                  Create your customer account to manage bookings and saved venues.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global storefront branding, hero banner, contact details, logo URL, and header menu configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "announcementText": { "type": "string", "maxLength": 240 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "heroHighlight": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "hotlinePhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "businessHours": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "headerSubBrand": { "type": "string", "maxLength": 100 },
+        "showBrandNameInHeader": { "type": "boolean" },
+        "showSubBrandInHeader": { "type": "boolean" },
+        "showHeaderTagline": { "type": "boolean" },
+        "headerMenu": { "type": "array", "description": "Bounded list (max 15 items) of storefront header links." },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["brandName", "heroTitle", "updatedAt"]
+    },
+    "ManagedEvent": {
+      "title": "ManagedEvent",
+      "description": "Managed wedding, reception, corporate, or festival event showcased on the storefront.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Wedding", "Reception", "Engagement", "Sangeet & Mehendi", "Corporate Event", "Birthday & Gala", "Festival Special"]
+        },
+        "status": { "type": "string", "enum": ["Published", "Draft", "Completed", "Archived"] },
+        "venueId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "venueName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "maxLength": 25 },
+        "endTime": { "type": "string", "maxLength": 25 },
+        "expectedGuests": { "type": "number" },
+        "priceStarting": { "type": "number" },
+        "image": { "type": "string", "maxLength": 600 },
+        "summary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "highlights": { "type": "array", "description": "Bounded list (max 12) of event highlights." },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "category", "status", "venueId", "date", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Curated gallery photograph displayed in the public storefront gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": ["Weddings", "Decor & Mandap", "Catering & Dining", "Night Lighting", "Corporate", "Venues"]
+        },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "description": { "type": "string", "maxLength": 600 },
+        "venueName": { "type": "string", "maxLength": 120 },
+        "eventDate": { "type": "string", "maxLength": 30 },
+        "altText": { "type": "string", "maxLength": 180 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "isUploadedFile": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "category", "imageUrl", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Venue": {
+      "title": "Venue",
+      "description": "Marriage hall, lawn, or banquet space available for booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "venueType": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "capacityMin": { "type": "number" },
+        "capacityMax": { "type": "number" },
+        "startingPrice": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "bestValue": { "type": "boolean" },
+        "images": { "type": "array", "description": "Bounded list (max 15) of image URLs." },
+        "description": { "type": "string", "maxLength": 2500 },
+        "keyHighlights": { "type": "array", "description": "Bounded list (max 20)." },
+        "amenities": { "type": "array", "description": "Bounded list (max 30)." },
+        "seatingCapacity": { "type": "object" },
+        "floorPlanImage": { "type": "string", "maxLength": 600 },
+        "faqs": { "type": "array", "description": "Bounded list (max 20)." },
+        "reviews": { "type": "array", "description": "Bounded list (max 30)." }
+      },
+      "required": ["id", "name", "startingPrice", "capacityMin", "capacityMax"]
+    },
+    "EventService": {
+      "title": "EventService",
+      "description": "Add-on event management service such as decor, DJ, or photography.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "pricingType": { "type": "string", "enum": ["fixed", "per_guest", "quantity"] },
+        "price": { "type": "number" },
+        "image": { "type": "string", "maxLength": 600 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "includedItems": { "type": "array", "description": "Bounded list (max 20)." }
+      },
+      "required": ["id", "name", "category", "pricingType", "price"]
+    },
+    "CateringVendor": {
+      "title": "CateringVendor",
+      "description": "Partner catering vendor managed by admin and showcased publicly when Active.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "alternatePhone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 140 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "specialties": { "type": "array", "description": "Bounded list (max 20)." },
+        "dietaryType": { "type": "string", "enum": ["Pure Veg", "Non-Veg", "Both Veg & Non-Veg"] },
+        "pricePerPlateMin": { "type": "number" },
+        "pricePerPlateMax": { "type": "number" },
+        "minGuests": { "type": "number" },
+        "maxGuests": { "type": "number" },
+        "experienceYears": { "type": "number" },
+        "fssaiLicense": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Active", "Pending", "Inactive"] },
+        "featured": { "type": "boolean" },
+        "image": { "type": "string", "maxLength": 600 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "businessName", "ownerName", "dietaryType", "status", "isVerified", "createdAt", "updatedAt"]
+    },
+    "RegisteredUser": {
+      "title": "RegisteredUser",
+      "description": "Private customer profile containing PII and admin-controlled verification status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "isVerified": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["Verified", "Pending", "Rejected"] },
+        "accountStatus": { "type": "string", "enum": ["Active", "Suspended"] },
+        "idProofType": { "type": "string", "enum": ["Aadhaar", "PAN", "Passport", "Driving License", "Other"] },
+        "idProofNumber": { "type": "string", "maxLength": 60 },
+        "registeredAt": { "type": "string", "maxLength": 40 },
+        "verifiedAt": { "type": "string", "maxLength": 40 },
+        "passwordResetRequestedAt": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 800 }
+      },
+      "required": ["id", "name", "email", "isVerified", "verificationStatus", "accountStatus", "registeredAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Venue booking record owned by a customer UID and managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 80 },
+        "bookingNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "venueId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "venueName": { "type": "string", "maxLength": 120 },
+        "venueImage": { "type": "string", "maxLength": 600 },
+        "venueType": { "type": "string", "maxLength": 60 },
+        "eventType": { "type": "string", "maxLength": 80 },
+        "eventName": { "type": "string", "maxLength": 140 },
+        "eventDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "startTime": { "type": "string", "maxLength": 25 },
+        "endTime": { "type": "string", "maxLength": 25 },
+        "guestCount": { "type": "number" },
+        "seatingArrangement": { "type": "string", "maxLength": 80 },
+        "occasionType": { "type": "string", "maxLength": 80 },
+        "specialRequests": { "type": "string", "maxLength": 1000 },
+        "cateringPackageId": { "type": "string", "maxLength": 64 },
+        "cateringPackageName": { "type": "string", "maxLength": 140 },
+        "cateringPricePerGuest": { "type": "number" },
+        "services": { "type": "array", "description": "Bounded list (max 20) of booked add-on services." },
+        "venueCharges": { "type": "number" },
+        "cateringCharges": { "type": "number" },
+        "servicesCharges": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "amountDue": { "type": "number" },
+        "paymentOption": { "type": "string", "enum": ["advance_30", "full"] },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Pending", "Payment Pending", "Confirmed", "Upcoming", "Completed", "Cancelled", "Refund Initiated", "Refunded"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Paid Successfully", "Advance Paid", "Payment Pending", "Payment Failed", "Refund Initiated", "Refunded"]
+        },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentReference": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "bookedOnDate": { "type": "string", "maxLength": 60 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 140 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "customerAddress": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["id", "bookingNumber", "userId", "venueId", "eventDate", "status", "paymentStatus", "totalAmount", "createdAt"]
+    },
+    "PasswordResetRequest": {
+      "title": "PasswordResetRequest",
+      "description": "Support-tracked password reset request created from Forgot Password page.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "requestedAt": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] }
+      },
+      "required": ["email", "requestedAt", "status"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Read-only admin authorization marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "email": { "type": "string", "maxLength": 140 }
+      },
+      "required": ["enabled"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Storefront settings document (`main`). Publicly readable, admin writable."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/ManagedEvent" },
+      "description": "Event showcases. Published events publicly readable; admin full CRUD."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Gallery photographs. Publicly readable; admin full CRUD."
+    },
+    "/venues/{venueId}": {
+      "schema": { "$ref": "#/entities/Venue" },
+      "description": "Venue catalog. Publicly readable; admin writable."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/EventService" },
+      "description": "Event add-on services. Publicly readable; admin full CRUD."
+    },
+    "/cateringVendors/{vendorId}": {
+      "schema": { "$ref": "#/entities/CateringVendor" },
+      "description": "Catering partner directory. Active vendors publicly readable; admin full CRUD."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/RegisteredUser" },
+      "description": "Private customer profiles (PII). Accessible only by owner UID or admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer venue bookings. Accessible only by owner UID or admin."
+    },
+    "/passwordResetRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PasswordResetRequest" },
+      "description": "Write-only public password reset support requests; admin can read/manage."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin UID registry. Self-readable only; client writes denied."
+    }
+  }
+}

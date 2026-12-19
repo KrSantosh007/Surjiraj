@@ -1,0 +1,453 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Security Primitives ---
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (isEmailVerified() && request.auth.token.email == 'coffeetree.in@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || (data[field] is bool);
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalList(data, field, maxLen) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalStringList(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxLen &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+
+    function isValidDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['brandName', 'heroTitle', 'updatedAt'])
+        && data.keys().hasOnly([
+          'brandName', 'tagline', 'announcementText', 'heroTitle', 'heroHighlight',
+          'heroSubtitle', 'heroImage', 'hotlinePhone', 'contactEmail', 'address',
+          'businessHours', 'logoUrl', 'headerSubBrand', 'showBrandNameInHeader',
+          'showSubBrandInHeader', 'showHeaderTagline', 'headerMenu', 'updatedAt'
+        ])
+        && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 100
+        && data.heroTitle is string && data.heroTitle.size() >= 1 && data.heroTitle.size() <= 120
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isValidOptionalString(data, 'tagline', 200)
+        && isValidOptionalString(data, 'announcementText', 240)
+        && isValidOptionalString(data, 'heroHighlight', 120)
+        && isValidOptionalString(data, 'heroSubtitle', 400)
+        && isValidOptionalString(data, 'heroImage', 600)
+        && isValidOptionalString(data, 'hotlinePhone', 40)
+        && isValidOptionalString(data, 'contactEmail', 120)
+        && isValidOptionalString(data, 'address', 300)
+        && isValidOptionalString(data, 'businessHours', 160)
+        && isValidOptionalString(data, 'logoUrl', 600)
+        && isValidOptionalString(data, 'headerSubBrand', 100)
+        && isValidOptionalBool(data, 'showBrandNameInHeader')
+        && isValidOptionalBool(data, 'showSubBrandInHeader')
+        && isValidOptionalBool(data, 'showHeaderTagline')
+        && isValidOptionalList(data, 'headerMenu', 15);
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll(['id', 'title', 'category', 'status', 'venueId', 'date', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'category', 'status', 'venueId', 'venueName', 'date',
+          'startTime', 'endTime', 'expectedGuests', 'priceStarting', 'image',
+          'summary', 'description', 'highlights', 'featured', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.category in ['Wedding', 'Reception', 'Engagement', 'Sangeet & Mehendi', 'Corporate Event', 'Birthday & Gala', 'Festival Special']
+        && data.status in ['Published', 'Draft', 'Completed', 'Archived']
+        && isValidId(data.venueId)
+        && isValidDateString(data.date)
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isValidOptionalString(data, 'venueName', 120)
+        && isValidOptionalString(data, 'startTime', 25)
+        && isValidOptionalString(data, 'endTime', 25)
+        && isValidOptionalNumber(data, 'expectedGuests', 0, 10000)
+        && isValidOptionalNumber(data, 'priceStarting', 0, 50000000)
+        && isValidOptionalString(data, 'image', 600)
+        && isValidOptionalString(data, 'summary', 320)
+        && isValidOptionalString(data, 'description', 2500)
+        && isValidOptionalStringList(data, 'highlights', 12)
+        && isValidOptionalBool(data, 'featured');
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['id', 'title', 'category', 'imageUrl', 'sortOrder', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'title', 'category', 'imageUrl', 'description', 'venueName',
+          'eventDate', 'altText', 'featured', 'sortOrder', 'isUploadedFile',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.category in ['Weddings', 'Decor & Mandap', 'Catering & Dining', 'Night Lighting', 'Corporate', 'Venues']
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 600
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isValidOptionalString(data, 'description', 600)
+        && isValidOptionalString(data, 'venueName', 120)
+        && isValidOptionalString(data, 'eventDate', 30)
+        && isValidOptionalString(data, 'altText', 180)
+        && isValidOptionalBool(data, 'featured')
+        && isValidOptionalBool(data, 'isUploadedFile');
+    }
+
+    function isValidVenue(data) {
+      return data.keys().hasAll(['id', 'name', 'startingPrice', 'capacityMin', 'capacityMax'])
+        && data.keys().hasOnly([
+          'id', 'slug', 'name', 'tagline', 'venueType', 'location', 'address',
+          'capacityMin', 'capacityMax', 'startingPrice', 'rating', 'reviewCount',
+          'featured', 'bestValue', 'images', 'description', 'keyHighlights',
+          'amenities', 'seatingCapacity', 'floorPlanImage', 'faqs', 'reviews'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.startingPrice is number && data.startingPrice >= 0 && data.startingPrice <= 50000000
+        && data.capacityMin is number && data.capacityMin >= 0 && data.capacityMin <= 10000
+        && data.capacityMax is number && data.capacityMax >= 0 && data.capacityMax <= 20000
+        && isValidOptionalString(data, 'slug', 100)
+        && isValidOptionalString(data, 'tagline', 240)
+        && isValidOptionalString(data, 'venueType', 60)
+        && isValidOptionalString(data, 'location', 160)
+        && isValidOptionalString(data, 'address', 300)
+        && isValidOptionalNumber(data, 'rating', 0, 5)
+        && isValidOptionalNumber(data, 'reviewCount', 0, 1000000)
+        && isValidOptionalBool(data, 'featured')
+        && isValidOptionalBool(data, 'bestValue')
+        && isValidOptionalStringList(data, 'images', 15)
+        && isValidOptionalString(data, 'description', 2500)
+        && isValidOptionalStringList(data, 'keyHighlights', 20)
+        && isValidOptionalStringList(data, 'amenities', 30)
+        && (!('seatingCapacity' in data) || data.seatingCapacity is map)
+        && isValidOptionalString(data, 'floorPlanImage', 600)
+        && isValidOptionalList(data, 'faqs', 20)
+        && isValidOptionalList(data, 'reviews', 30);
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'pricingType', 'price'])
+        && data.keys().hasOnly([
+          'id', 'name', 'category', 'pricingType', 'price', 'image', 'description', 'includedItems'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.category is string && data.category.size() <= 80
+        && data.pricingType in ['fixed', 'per_guest', 'quantity']
+        && data.price is number && data.price >= 0 && data.price <= 50000000
+        && isValidOptionalString(data, 'image', 600)
+        && isValidOptionalString(data, 'description', 1000)
+        && isValidOptionalStringList(data, 'includedItems', 20);
+    }
+
+    function isValidVendor(data) {
+      return data.keys().hasAll(['id', 'businessName', 'ownerName', 'dietaryType', 'status', 'isVerified', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'businessName', 'ownerName', 'phone', 'alternatePhone', 'email',
+          'city', 'address', 'specialties', 'dietaryType', 'pricePerPlateMin',
+          'pricePerPlateMax', 'minGuests', 'maxGuests', 'experienceYears',
+          'fssaiLicense', 'rating', 'isVerified', 'status', 'featured', 'image',
+          'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 140
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 120
+        && data.dietaryType in ['Pure Veg', 'Non-Veg', 'Both Veg & Non-Veg']
+        && data.status in ['Active', 'Pending', 'Inactive']
+        && data.isVerified is bool
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40
+        && isValidOptionalString(data, 'phone', 40)
+        && isValidOptionalString(data, 'alternatePhone', 40)
+        && isValidOptionalString(data, 'email', 140)
+        && isValidOptionalString(data, 'city', 80)
+        && isValidOptionalString(data, 'address', 300)
+        && isValidOptionalStringList(data, 'specialties', 20)
+        && isValidOptionalNumber(data, 'pricePerPlateMin', 0, 500000)
+        && isValidOptionalNumber(data, 'pricePerPlateMax', 0, 500000)
+        && isValidOptionalNumber(data, 'minGuests', 0, 20000)
+        && isValidOptionalNumber(data, 'maxGuests', 0, 50000)
+        && isValidOptionalNumber(data, 'experienceYears', 0, 100)
+        && isValidOptionalString(data, 'fssaiLicense', 40)
+        && isValidOptionalNumber(data, 'rating', 0, 5)
+        && isValidOptionalBool(data, 'featured')
+        && isValidOptionalString(data, 'image', 600)
+        && isValidOptionalString(data, 'notes', 800);
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'isVerified', 'verificationStatus', 'accountStatus', 'registeredAt'])
+        && data.keys().hasOnly([
+          'id', 'name', 'email', 'phone', 'city', 'address', 'isVerified',
+          'verificationStatus', 'accountStatus', 'idProofType', 'idProofNumber',
+          'registeredAt', 'verifiedAt', 'passwordResetRequestedAt', 'notes'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 140
+        && data.isVerified is bool
+        && data.verificationStatus in ['Verified', 'Pending', 'Rejected']
+        && data.accountStatus in ['Active', 'Suspended']
+        && data.registeredAt is string && data.registeredAt.size() <= 40
+        && isValidOptionalString(data, 'phone', 40)
+        && isValidOptionalString(data, 'city', 80)
+        && isValidOptionalString(data, 'address', 300)
+        && (!('idProofType' in data) || data.idProofType in ['Aadhaar', 'PAN', 'Passport', 'Driving License', 'Other'])
+        && isValidOptionalString(data, 'idProofNumber', 60)
+        && isValidOptionalString(data, 'verifiedAt', 40)
+        && isValidOptionalString(data, 'passwordResetRequestedAt', 40)
+        && isValidOptionalString(data, 'notes', 800);
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['id', 'bookingNumber', 'userId', 'venueId', 'eventDate', 'status', 'paymentStatus', 'totalAmount', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'bookingNumber', 'userId', 'venueId', 'venueName', 'venueImage',
+          'venueType', 'eventType', 'eventName', 'eventDate', 'startTime', 'endTime',
+          'guestCount', 'seatingArrangement', 'occasionType', 'specialRequests',
+          'cateringPackageId', 'cateringPackageName', 'cateringPricePerGuest',
+          'services', 'venueCharges', 'cateringCharges', 'servicesCharges',
+          'subtotal', 'discount', 'taxAmount', 'totalAmount', 'amountPaid',
+          'amountDue', 'paymentOption', 'status', 'paymentStatus', 'paymentMethod',
+          'paymentReference', 'createdAt', 'bookedOnDate', 'customerName',
+          'customerEmail', 'customerPhone', 'customerAddress'
+        ])
+        && isValidId(data.id)
+        && data.bookingNumber is string && data.bookingNumber.size() >= 1 && data.bookingNumber.size() <= 40
+        && isValidId(data.userId)
+        && isValidId(data.venueId)
+        && isValidDateString(data.eventDate)
+        && data.status in ['Draft', 'Pending', 'Payment Pending', 'Confirmed', 'Upcoming', 'Completed', 'Cancelled', 'Refund Initiated', 'Refunded']
+        && data.paymentStatus in ['Paid Successfully', 'Advance Paid', 'Payment Pending', 'Payment Failed', 'Refund Initiated', 'Refunded']
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 100000000
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && isValidOptionalString(data, 'venueName', 120)
+        && isValidOptionalString(data, 'venueImage', 600)
+        && isValidOptionalString(data, 'venueType', 60)
+        && isValidOptionalString(data, 'eventType', 80)
+        && isValidOptionalString(data, 'eventName', 140)
+        && isValidOptionalString(data, 'startTime', 25)
+        && isValidOptionalString(data, 'endTime', 25)
+        && isValidOptionalNumber(data, 'guestCount', 1, 10000)
+        && isValidOptionalString(data, 'seatingArrangement', 80)
+        && isValidOptionalString(data, 'occasionType', 80)
+        && isValidOptionalString(data, 'specialRequests', 1000)
+        && isValidOptionalString(data, 'cateringPackageId', 64)
+        && isValidOptionalString(data, 'cateringPackageName', 140)
+        && isValidOptionalNumber(data, 'cateringPricePerGuest', 0, 100000)
+        && isValidOptionalList(data, 'services', 20)
+        && isValidOptionalNumber(data, 'venueCharges', 0, 100000000)
+        && isValidOptionalNumber(data, 'cateringCharges', 0, 100000000)
+        && isValidOptionalNumber(data, 'servicesCharges', 0, 100000000)
+        && isValidOptionalNumber(data, 'subtotal', 0, 100000000)
+        && isValidOptionalNumber(data, 'discount', 0, 100000000)
+        && isValidOptionalNumber(data, 'taxAmount', 0, 100000000)
+        && isValidOptionalNumber(data, 'amountPaid', 0, 100000000)
+        && isValidOptionalNumber(data, 'amountDue', 0, 100000000)
+        && (!('paymentOption' in data) || data.paymentOption in ['advance_30', 'full'])
+        && isValidOptionalString(data, 'paymentMethod', 40)
+        && isValidOptionalString(data, 'paymentReference', 80)
+        && isValidOptionalString(data, 'bookedOnDate', 60)
+        && isValidOptionalString(data, 'customerName', 120)
+        && isValidOptionalString(data, 'customerEmail', 140)
+        && isValidOptionalString(data, 'customerPhone', 40)
+        && isValidOptionalString(data, 'customerAddress', 300);
+    }
+
+    function isValidPasswordResetRequest(data) {
+      return data.keys().hasAll(['email', 'requestedAt', 'status'])
+        && data.keys().hasOnly(['email', 'phone', 'requestedAt', 'status'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 140
+        && data.requestedAt is string && data.requestedAt.size() <= 40
+        && data.status in ['Open', 'Resolved']
+        && isValidOptionalString(data, 'phone', 40);
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connectivity check document (non-sensitive)
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // Trusted Admin UID registry (never writable from client)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Public Storefront Settings (`main`)
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming());
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // Events (Public reads only Published; Admin full CRUD)
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().status == 'Published' || isAdmin());
+      allow list: if existing().status == 'Published' || isAdmin();
+      allow create: if isValidId(eventId) && isAdmin() && isValidEvent(incoming()) && incoming().id == eventId;
+      allow update: if isValidId(eventId) && isAdmin() && isValidEvent(incoming())
+        && incoming().id == existing().id && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    // Gallery (Public read; Admin full CRUD)
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isValidId(itemId) && isAdmin() && isValidGalleryItem(incoming()) && incoming().id == itemId;
+      allow update: if isValidId(itemId) && isAdmin() && isValidGalleryItem(incoming())
+        && incoming().id == existing().id && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Venues Catalog (Public read; Admin full CRUD)
+    match /venues/{venueId} {
+      allow get: if isValidId(venueId);
+      allow list: if true;
+      allow create: if isValidId(venueId) && isAdmin() && isValidVenue(incoming()) && incoming().id == venueId;
+      allow update: if isValidId(venueId) && isAdmin() && isValidVenue(incoming())
+        && incoming().id == existing().id;
+      allow delete: if isValidId(venueId) && isAdmin();
+    }
+
+    // Event Services Catalog (Public read; Admin full CRUD)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) && incoming().id == serviceId;
+      allow update: if isValidId(serviceId) && isAdmin() && isValidService(incoming())
+        && incoming().id == existing().id;
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Catering Vendors (Public reads only Active; Admin full CRUD)
+    match /cateringVendors/{vendorId} {
+      allow get: if isValidId(vendorId) && (existing().status == 'Active' || isAdmin());
+      allow list: if existing().status == 'Active' || isAdmin();
+      allow create: if isValidId(vendorId) && isAdmin() && isValidVendor(incoming()) && incoming().id == vendorId;
+      allow update: if isValidId(vendorId) && isAdmin() && isValidVendor(incoming())
+        && incoming().id == existing().id && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(vendorId) && isAdmin();
+    }
+
+    // Private Customer Profiles (Strict PII isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isSignedIn() && isValidUser(incoming()) && incoming().id == userId && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().email == request.auth.token.email &&
+          incoming().isVerified == false &&
+          incoming().verificationStatus == 'Pending' &&
+          incoming().accountStatus == 'Active'
+        )
+      );
+      allow update: if isValidId(userId) && isSignedIn() && isValidUser(incoming())
+        && incoming().id == existing().id
+        && incoming().email == existing().email
+        && incoming().registeredAt == existing().registeredAt
+        && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'city', 'address', 'passwordResetRequestedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Venue Bookings (Owner or Admin only; terminal states locked & payment settlement admin-only)
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(bookingId) && isSignedIn() && isValidBooking(incoming()) && incoming().id == bookingId && (
+        isAdmin() || (
+          incoming().userId == request.auth.uid &&
+          incoming().status in ['Pending', 'Payment Pending', 'Upcoming']
+        )
+      );
+      allow update: if isValidId(bookingId) && isSignedIn() && isValidBooking(incoming())
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() || (
+            existing().userId == request.auth.uid &&
+            !(existing().status in ['Completed', 'Cancelled', 'Refunded']) &&
+            incoming().status == 'Cancelled' &&
+            incoming().paymentStatus == 'Refund Initiated' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus'])
+          )
+        );
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    // Support-tracked Password Reset Requests (write-only public, admin manage)
+    match /passwordResetRequests/{requestId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(requestId) && isValidPasswordResetRequest(incoming()) && incoming().status == 'Open';
+      allow update: if isValidId(requestId) && isAdmin() && isValidPasswordResetRequest(incoming());
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,1149 @@
+{
+  "adminUsername": "admin",
+  "adminCredentialHash": "165e129fd11967091951b6b228f647ef:b85a6a71f0b8defd5f622c3a1336b5b7ada13cd9dc659a969bcaea7e2c6f8bd47576597ef03b5e4c35d90088952a2d3051d64d582b77d45d40a7cd88cd0dbad2",
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Royal Rajputana Wedding Showcase",
+      "category": "Wedding",
+      "status": "Published",
+      "venueId": "venue-1",
+      "venueName": "Royal Grand Hall",
+      "date": "2026-12-25",
+      "startTime": "09:00 AM",
+      "endTime": "11:00 PM",
+      "expectedGuests": 500,
+      "priceStarting": 285000,
+      "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "summary": "Grand indoor mandap styling, crystal chandelier canopy, and royal multi-cuisine buffet for up to 500 guests.",
+      "description": "Experience our signature full-day wedding production featuring a custom floral mandap, acoustic orchestral entry, bridal lounge suite, and dedicated event captain overseeing every ceremony from baraat welcome to vidaai.",
+      "highlights": [
+        "Custom floral mandap & velvet stage backdrop",
+        "Royal 3-tier banquet catering menu",
+        "Dedicated bridal suite & valet parking for 250 cars",
+        "On-site event captain and generator backup"
+      ],
+      "featured": true,
+      "createdAt": "2026-09-10T09:00:00.000Z",
+      "updatedAt": "2026-09-10T09:00:00.000Z"
+    },
+    {
+      "id": "evt-2",
+      "title": "Starlight Garden Sangeet Night",
+      "category": "Sangeet & Mehendi",
+      "status": "Published",
+      "venueId": "venue-2",
+      "venueName": "Garden Lounge",
+      "date": "2027-01-18",
+      "startTime": "06:00 PM",
+      "endTime": "11:30 PM",
+      "expectedGuests": 350,
+      "priceStarting": 165000,
+      "image": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+      "summary": "Open-air fairy-lit lawn celebration with concert sound, live mocktail bar, and dance floor trussing.",
+      "description": "Turn the lush Garden Lounge into an illuminated evening festival with overhead warm bulbs, bohemian cabana seating, high-wattage JBL line arrays, and curated street-food chaat kiosks.",
+      "highlights": [
+        "Overhead fairy light canopy across the lawn",
+        "Concert-grade DJ console & LED dance floor",
+        "Live artisanal mocktail & chaat counters"
+      ],
+      "featured": true,
+      "createdAt": "2026-09-12T11:30:00.000Z",
+      "updatedAt": "2026-09-12T11:30:00.000Z"
+    },
+    {
+      "id": "evt-3",
+      "title": "Crystal Ballroom Reception Gala",
+      "category": "Reception",
+      "status": "Published",
+      "venueId": "venue-3",
+      "venueName": "Crystal Banquet",
+      "date": "2027-02-06",
+      "startTime": "07:00 PM",
+      "endTime": "11:30 PM",
+      "expectedGuests": 800,
+      "priceStarting": 390000,
+      "image": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80",
+      "summary": "Column-free grand ballroom reception with 30ft LED backdrop wall and seated cluster dining.",
+      "description": "Designed for grand post-wedding receptions, our flagship Crystal Banquet delivers mirror-finish marble floors, synchronized mood illumination, dual green rooms, and white-glove banquet hospitality.",
+      "highlights": [
+        "30ft x 12ft LED video stage wall",
+        "VIP foyer with express security & valet desk",
+        "Cluster round-table dining for up to 800 guests"
+      ],
+      "featured": true,
+      "createdAt": "2026-09-15T14:00:00.000Z",
+      "updatedAt": "2026-09-15T14:00:00.000Z"
+    },
+    {
+      "id": "evt-4",
+      "title": "Annual Executive Leadership Summit",
+      "category": "Corporate Event",
+      "status": "Published",
+      "venueId": "venue-8",
+      "venueName": "Conference Hall",
+      "date": "2027-02-20",
+      "startTime": "09:30 AM",
+      "endTime": "05:30 PM",
+      "expectedGuests": 180,
+      "priceStarting": 95000,
+      "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80",
+      "summary": "Dual 4K laser projection corporate summit with executive lunch and dedicated AV engineers.",
+      "description": "An acoustically isolated business convention hall equipped with high-speed Wi-Fi, wireless podium microphones, ergonomic seating arrangements, and curated high-tea and buffet luncheons.",
+      "highlights": [
+        "Dual 4K laser projection & multi-device sharing",
+        "Dedicated high-speed fiber Wi-Fi",
+        "Executive high-tea & lunch banquet lounge"
+      ],
+      "featured": false,
+      "createdAt": "2026-09-18T08:45:00.000Z",
+      "updatedAt": "2026-09-18T08:45:00.000Z"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Royal Mandap Stage with Floral Arch",
+      "category": "Weddings",
+      "imageUrl": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "description": "Signature chandelier ballroom dressed for a grand traditional wedding ceremony.",
+      "venueName": "Royal Grand Hall",
+      "eventDate": "2026-02-12",
+      "altText": "Royal Mandap Stage with Floral Arch at Royal Grand Hall",
+      "featured": true,
+      "sortOrder": 1,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-01T10:00:00.000Z",
+      "updatedAt": "2026-09-01T10:00:00.000Z"
+    },
+    {
+      "id": "gal-2",
+      "title": "Crystal Chandelier Ballroom Canopy",
+      "category": "Decor & Mandap",
+      "imageUrl": "https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?auto=format&fit=crop&w=1200&q=80",
+      "description": "Warm amber uplighting and draped floral ceilings creating an opulent dining canvas.",
+      "venueName": "Crystal Banquet",
+      "eventDate": "2026-03-04",
+      "altText": "Crystal Chandelier Ballroom Canopy",
+      "featured": true,
+      "sortOrder": 2,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-02T10:00:00.000Z",
+      "updatedAt": "2026-09-02T10:00:00.000Z"
+    },
+    {
+      "id": "gal-3",
+      "title": "Emerald Garden Lawn at Sunset",
+      "category": "Night Lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=80",
+      "description": "Open-air evening illumination welcoming guests along manicured garden walkways.",
+      "venueName": "Emerald Lawn",
+      "eventDate": "2026-03-19",
+      "altText": "Emerald Garden Lawn at Sunset",
+      "featured": false,
+      "sortOrder": 3,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-03T10:00:00.000Z",
+      "updatedAt": "2026-09-03T10:00:00.000Z"
+    },
+    {
+      "id": "gal-4",
+      "title": "Gourmet Royal Buffet Spread",
+      "category": "Catering & Dining",
+      "imageUrl": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+      "description": "Multi-cuisine banquet staging prepared fresh by our executive culinary team.",
+      "venueName": "Royal Grand Hall",
+      "eventDate": "2026-04-02",
+      "altText": "Gourmet Royal Buffet Spread",
+      "featured": true,
+      "sortOrder": 4,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-04T10:00:00.000Z",
+      "updatedAt": "2026-09-04T10:00:00.000Z"
+    },
+    {
+      "id": "gal-5",
+      "title": "Outdoor Wedding Reception Seating",
+      "category": "Weddings",
+      "imageUrl": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+      "description": "Round-table cluster arrangements styled with ivory linens and brass tapers.",
+      "venueName": "Garden Lounge",
+      "eventDate": "2026-04-21",
+      "altText": "Outdoor Wedding Reception Seating",
+      "featured": false,
+      "sortOrder": 5,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-05T10:00:00.000Z",
+      "updatedAt": "2026-09-05T10:00:00.000Z"
+    },
+    {
+      "id": "gal-6",
+      "title": "Fairy Lit Walkway & Tree Canopy",
+      "category": "Night Lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+      "description": "Evening ambience framed by warm string lights and floral entrance pillars.",
+      "venueName": "Emerald Lawn",
+      "eventDate": "2026-05-08",
+      "altText": "Fairy Lit Walkway & Tree Canopy",
+      "featured": false,
+      "sortOrder": 6,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-06T10:00:00.000Z",
+      "updatedAt": "2026-09-06T10:00:00.000Z"
+    },
+    {
+      "id": "gal-7",
+      "title": "Traditional Indian Sweets & Live Desserts",
+      "category": "Catering & Dining",
+      "imageUrl": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80",
+      "description": "Live dessert kiosk offering warm rabri jalebi, rasmalai, and artisanal sweets.",
+      "venueName": "Lotus Banquet",
+      "eventDate": "2026-06-14",
+      "altText": "Traditional Indian Sweets & Live Desserts",
+      "featured": false,
+      "sortOrder": 7,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-07T10:00:00.000Z",
+      "updatedAt": "2026-09-07T10:00:00.000Z"
+    },
+    {
+      "id": "gal-8",
+      "title": "Executive Summit & Banquet Seating",
+      "category": "Corporate",
+      "imageUrl": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80",
+      "description": "Corporate gala arrangement pairing modern stage lighting with formal dining.",
+      "venueName": "Conference Hall",
+      "eventDate": "2026-07-22",
+      "altText": "Executive Summit & Banquet Seating",
+      "featured": false,
+      "sortOrder": 8,
+      "isUploadedFile": false,
+      "createdAt": "2026-09-08T10:00:00.000Z",
+      "updatedAt": "2026-09-08T10:00:00.000Z"
+    }
+  ],
+  "venues": [
+    {
+      "id": "venue-1",
+      "slug": "royal-grand-hall",
+      "name": "Royal Grand Hall",
+      "tagline": "A majestic indoor hall for grand celebrations and royal weddings",
+      "venueType": "Indoor Hall",
+      "location": "SurziRaj, Celebration Road, Your City",
+      "address": "123 Celebration Road, Near Royal Enclave, Your City, India",
+      "capacityMin": 100,
+      "capacityMax": 500,
+      "startingPrice": 75000,
+      "rating": 4.8,
+      "reviewCount": 120,
+      "featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Royal Grand Hall is our flagship indoor celebration destination engineered specifically to make your special moments truly unforgettable. With opulent crystal chandeliers, high acoustic vaulted ceilings, spacious seating layouts, advanced architectural lighting, and bespoke royal Indian stage setups, it is flawless for grand wedding receptions, sangeet galas, and landmark celebrations.",
+      "keyHighlights": [
+        "Spacious high-ceiling ballroom with opulent chandeliers",
+        "Customizable royal decor and automated mood lighting options",
+        "Dedicated on-site VIP hospitality and green room support team",
+        "Integrated world-class acoustic audio and wireless conferencing suite",
+        "Direct covered parking access for over 250 vehicles with valet service",
+        "Spacious AC dining hall connected seamlessly to private culinary staging"
+      ],
+      "amenities": [
+        "Indoor Hall",
+        "Central AC",
+        "Ample Parking",
+        "Royal Stage",
+        "Buffet Dining",
+        "Bridal Lounge Suite",
+        "Sound System & AV",
+        "Wheelchair Accessible",
+        "Backup Generator"
+      ],
+      "seatingCapacity": {
+        "theatre": 800,
+        "cluster": 500,
+        "uShape": 200,
+        "classroom": 300,
+        "floating": 1000
+      },
+      "faqs": [
+        {
+          "question": "What is the maximum floating capacity for Royal Grand Hall?",
+          "answer": "The hall comfortably accommodates up to 1,000 floating guests with our expanded foyer and dining annex opened."
+        },
+        {
+          "question": "Is outside catering or decoration permitted?",
+          "answer": "We provide dedicated in-house royal catering and decor masterminds. Custom specialized culinary counters may be coordinated with management approval."
+        },
+        {
+          "question": "What are the standard booking timings?",
+          "answer": "Standard slot is full day (9:00 AM to 11:00 PM), with overnight setup access available upon advance request."
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r1",
+          "userName": "Priya & Rohit",
+          "userRole": "Wedding Couple",
+          "rating": 5,
+          "date": "15 Jan 2026",
+          "comment": "Our wedding at SurziRaj was a dream come true. The hall, decor, royal stage, and food arrangements were impeccable. Highly recommended!",
+          "eventType": "Wedding & Reception"
+        },
+        {
+          "id": "r2",
+          "userName": "Amit Sharma",
+          "userRole": "Corporate Organizer",
+          "rating": 5,
+          "date": "28 Nov 2025",
+          "comment": "Excellent sound, beautiful decor, and very supportive staff. Handled our 400-guest annual corporate gala without a hitch.",
+          "eventType": "Annual Corporate Gala"
+        },
+        {
+          "id": "r3",
+          "userName": "Neha Verma",
+          "userRole": "Family Host",
+          "rating": 5,
+          "date": "10 Oct 2025",
+          "comment": "Best marriage hall in the city! Spacious, elegant chandeliers, clean bridal suites, and gracious hospitality.",
+          "eventType": "Engagement & Sangeet"
+        }
+      ]
+    },
+    {
+      "id": "venue-2",
+      "slug": "garden-lounge",
+      "name": "Garden Lounge",
+      "tagline": "Lush green open lawn for picturesque outdoor celebrations & ceremonies",
+      "venueType": "Outdoor Lawn",
+      "location": "SurziRaj Open Meadows, Your City",
+      "address": "123 Celebration Road, East Wing Lawn, Your City, India",
+      "capacityMin": 100,
+      "capacityMax": 400,
+      "startingPrice": 60000,
+      "rating": 4.6,
+      "reviewCount": 89,
+      "bestValue": true,
+      "images": [
+        "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Lush landscaped garden greens bathed in fairy-light canopies and fragrant florals. Garden Lounge is crafted for open-air mehendi rituals, cocktail evenings, romantic mandap setups under starry night skies, and sunset wedding vows.",
+      "keyHighlights": [
+        "Manicured Bermuda turf with illuminated flora and fountain borders",
+        "Weather-proof covered food pavilion and live buffet kiosks",
+        "Under-tree bohemian fairy light styling & cabana lounges",
+        "Separate DJ dance floor area with perimeter acoustic baffling"
+      ],
+      "amenities": [
+        "Outdoor Lawn",
+        "Open Air Canopy",
+        "Garden Setup",
+        "Ample Parking",
+        "Live Kitchen Kiosks",
+        "DJ Sound Allowed",
+        "Bridal Suite",
+        "Power Backup"
+      ],
+      "seatingCapacity": {
+        "theatre": 600,
+        "cluster": 400,
+        "uShape": 150,
+        "classroom": 250,
+        "floating": 800
+      },
+      "faqs": [
+        {
+          "question": "Are open fire rituals / fireworks permitted on the lawn?",
+          "answer": "Traditional Hawan / Phere mandap fire is fully permitted with safety provisions. Aerial fireworks are subject to municipal timings."
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r4",
+          "userName": "Siddharth & Ananya",
+          "rating": 5,
+          "date": "20 Dec 2025",
+          "comment": "Our fairy-lit Sangeet was magical! The garden ambiance gave our guests unforgettable photos.",
+          "eventType": "Sangeet & Cocktails"
+        }
+      ]
+    },
+    {
+      "id": "venue-3",
+      "slug": "crystal-banquet",
+      "name": "Crystal Banquet",
+      "tagline": "Ultra-luxurious ballroom with reflective marble and high-capacity staging",
+      "venueType": "Banquet Hall",
+      "location": "SurziRaj North Wing, Your City",
+      "address": "123 Celebration Road, North Palace, Your City, India",
+      "capacityMin": 100,
+      "capacityMax": 800,
+      "startingPrice": 125000,
+      "rating": 4.7,
+      "reviewCount": 95,
+      "featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Reflecting royal architecture with hand-carved gold filigree accents and Italian marble flooring, Crystal Banquet is our premier grand ballroom for 800+ attendees. Designed for mega wedding receptions, product launches, and celebrity galas.",
+      "keyHighlights": [
+        "Over 14,000 sq.ft column-free air-conditioned banquet arena",
+        "Integrated LED video walls (30ft x 12ft) and motorized trussing",
+        "Dual bridal green rooms with private attached restrooms",
+        "Dedicated private VIP entrance with security screening foyer"
+      ],
+      "amenities": [
+        "Banquet Hall",
+        "Central AC",
+        "LED Video Walls",
+        "Stage & Trussing",
+        "Buffet Dining Area",
+        "Dedicated Valet",
+        "Wheelchair Access",
+        "High Security Foyer"
+      ],
+      "seatingCapacity": {
+        "theatre": 1200,
+        "cluster": 800,
+        "uShape": 300,
+        "classroom": 500,
+        "floating": 1500
+      },
+      "faqs": [
+        {
+          "question": "Can the banquet be partitioned for smaller parallel ceremonies?",
+          "answer": "Yes, motorized sound-insulating partitions can split the room into Hall A and Hall B on request."
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r5",
+          "userName": "Sunil Goenka",
+          "rating": 5,
+          "date": "05 Jan 2026",
+          "comment": "Grandeur at its best. The stage lighting and acoustics were top tier for our daughter’s wedding reception.",
+          "eventType": "Grand Reception"
+        }
+      ]
+    },
+    {
+      "id": "venue-4",
+      "slug": "skyline-rooftop",
+      "name": "Skyline Rooftop",
+      "tagline": "Breathtaking open-air rooftop views for intimate celebrations and cocktail nights",
+      "venueType": "Rooftop",
+      "location": "SurziRaj Sky Tower, Your City",
+      "address": "123 Celebration Road, 5th Floor Sky Deck, Your City, India",
+      "capacityMin": 50,
+      "capacityMax": 300,
+      "startingPrice": 85000,
+      "rating": 4.5,
+      "reviewCount": 76,
+      "images": [
+        "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1522158637959-30385a09e0eda?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Perched high above the city with panoramic 360-degree sunset and skyline vistas, Skyline Rooftop offers modern glass railings, glowing cocktail bars, soft cabanas, and romantic night-sky dining.",
+      "keyHighlights": [
+        "Panoramic 360-degree city views with lighted architectural pergolas",
+        "Weather-protected covered lounge pavilion and bar zone",
+        "High-speed dedicated express elevators from ground parking"
+      ],
+      "amenities": [
+        "Rooftop Lounge",
+        "Panoramic Views",
+        "Full Bar Counter",
+        "Express Elevators",
+        "Sound System",
+        "Ambient Lighting",
+        "Valet Parking"
+      ],
+      "seatingCapacity": {
+        "theatre": 350,
+        "cluster": 250,
+        "uShape": 80,
+        "classroom": 100,
+        "floating": 400
+      },
+      "faqs": [
+        {
+          "question": "What happens in case of unexpected rain?",
+          "answer": "The rooftop has automated retractable pergolas and a contiguous indoor glass pavilion."
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "venue-5",
+      "slug": "lotus-banquet",
+      "name": "Lotus Banquet",
+      "tagline": "Modern elegant indoor banquet hall for medium-sized gatherings and ring ceremonies",
+      "venueType": "Indoor Hall",
+      "location": "SurziRaj South Wing, Your City",
+      "address": "123 Celebration Road, South Gallery, Your City, India",
+      "capacityMin": 50,
+      "capacityMax": 250,
+      "startingPrice": 45000,
+      "rating": 4.6,
+      "reviewCount": 95,
+      "bestValue": true,
+      "images": [
+        "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Lotus Banquet provides a warm, contemporary ambiance with floral wallpaper motifs, warm chandelier accents, and an integrated dining section. Ideal for roka, engagement ceremonies, anniversary dinners, and family functions.",
+      "keyHighlights": [
+        "Cozy yet regal interior with warm amber illumination",
+        "Dedicated stage setup with floral backdrop framing",
+        "Buffet dining section with instant hot-food replenishment"
+      ],
+      "amenities": [
+        "Indoor Hall",
+        "Central AC",
+        "Dining Section",
+        "Sound System",
+        "Bridal Dressing Room",
+        "Parking Area"
+      ],
+      "seatingCapacity": {
+        "theatre": 300,
+        "cluster": 200,
+        "uShape": 80,
+        "classroom": 120,
+        "floating": 350
+      },
+      "faqs": [],
+      "reviews": []
+    },
+    {
+      "id": "venue-6",
+      "slug": "heritage-hall",
+      "name": "Heritage Hall",
+      "tagline": "Classic Rajasthani & Mughal palace architecture with timeless hand-carved accents",
+      "venueType": "Indoor Hall",
+      "location": "SurziRaj Heritage Pavilion, Your City",
+      "address": "123 Celebration Road, Royal Heritage Court, Your City, India",
+      "capacityMin": 50,
+      "capacityMax": 300,
+      "startingPrice": 55000,
+      "rating": 4.4,
+      "reviewCount": 68,
+      "images": [
+        "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Immerse in historic charm. Heritage Hall features arched jharokhas, brass lanterns, traditional fresco borders, and rich wooden finishes that lend an authentic vintage royal dignity to auspicious traditional rituals.",
+      "keyHighlights": [
+        "Authentic heritage architectural arches and hand-painted motifs",
+        "Custom brass lamps and traditional diya setup zones",
+        "Spacious mandap platform elevated for panoramic view"
+      ],
+      "amenities": [
+        "Indoor Hall",
+        "AC & Ventilation",
+        "Heritage Mandap Stage",
+        "Dining Hall",
+        "Ample Parking",
+        "Bridal Suite"
+      ],
+      "seatingCapacity": {
+        "theatre": 400,
+        "cluster": 250,
+        "uShape": 90,
+        "classroom": 150,
+        "floating": 500
+      },
+      "faqs": [],
+      "reviews": []
+    },
+    {
+      "id": "venue-7",
+      "slug": "emerald-lawn",
+      "name": "Emerald Lawn",
+      "tagline": "Expansive grand outdoor lawn for royal weddings hosting up to 1,000 guests",
+      "venueType": "Outdoor Lawn",
+      "location": "SurziRaj Grand Meadows, Your City",
+      "address": "123 Celebration Road, West Lawn Grand, Your City, India",
+      "capacityMin": 100,
+      "capacityMax": 1000,
+      "startingPrice": 95000,
+      "rating": 4.6,
+      "reviewCount": 82,
+      "featured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Our largest outdoor venue. Emerald Lawn features a grand procession pathway for baraat entries, a massive royal stage pad, space for 30+ live catering stalls, and breathtaking floral illumination.",
+      "keyHighlights": [
+        "Massive 25,000 sq.ft grassy lawn capable of hosting grand wedding ceremonies",
+        "Dedicated baraat entry corridor with traditional musical band space",
+        "Covered live kitchen bays with water, power, and exhaust infrastructure"
+      ],
+      "amenities": [
+        "Outdoor Lawn",
+        "Baraat Entry Corridor",
+        "Mega Stage Pad",
+        "Full Catering Infrastructure",
+        "300+ Car Parking",
+        "Valet Service",
+        "Guest Restrooms"
+      ],
+      "seatingCapacity": {
+        "theatre": 1500,
+        "cluster": 1000,
+        "uShape": 400,
+        "classroom": 600,
+        "floating": 2000
+      },
+      "faqs": [],
+      "reviews": []
+    },
+    {
+      "id": "venue-8",
+      "slug": "conference-hall",
+      "name": "Conference Hall",
+      "tagline": "Sleek executive corporate hall with high-definition audio-visual integration",
+      "venueType": "Conference Hall",
+      "location": "SurziRaj Corporate Tower, Your City",
+      "address": "123 Celebration Road, Tower 2, 2nd Floor, Your City, India",
+      "capacityMin": 50,
+      "capacityMax": 200,
+      "startingPrice": 35000,
+      "rating": 4.3,
+      "reviewCount": 45,
+      "images": [
+        "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Designed for focused corporate conventions, seminars, shareholder meetings, and press conferences with high-speed internet, laser projectors, wireless mic systems, and ergonomic seating.",
+      "keyHighlights": [
+        "Dual 4K laser projection screens with multi-device screen sharing",
+        "Acoustically isolated conference arena with surround podium mics",
+        "Adjoining tea/coffee and business lunch banquet lounge"
+      ],
+      "amenities": [
+        "Indoor Hall",
+        "Central AC",
+        "4K Laser Projector",
+        "Wireless Podium Mics",
+        "High-Speed Wi-Fi",
+        "Executive Dining"
+      ],
+      "seatingCapacity": {
+        "theatre": 250,
+        "cluster": 150,
+        "uShape": 60,
+        "classroom": 120,
+        "floating": 200
+      },
+      "faqs": [],
+      "reviews": []
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-decor",
+      "name": "Decor & Theme Setup",
+      "category": "Decoration",
+      "pricingType": "fixed",
+      "price": 25000,
+      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+      "description": "Bespoke floral mandap arch, luxury stage backdrop, elegant guest table centerpieces, entrance tunnel, and mood illumination.",
+      "includedItems": [
+        "Fresh flower entrance toran and floral pillars",
+        "Thematic grand stage with sofa seating & carpet",
+        "Aisle lanterns and fairy light canopy",
+        "Table runners and crystal centerpieces for all banquet tables"
+      ]
+    },
+    {
+      "id": "srv-photo",
+      "name": "Photography & Videography",
+      "category": "Media",
+      "pricingType": "fixed",
+      "price": 35000,
+      "image": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80",
+      "description": "Comprehensive wedding coverage by senior wedding cinematographers, traditional photographers, drone captures, and teaser reel.",
+      "includedItems": [
+        "2 Candid Photographers + 2 Traditional Cinematographers",
+        "Aerial 4K Drone shoot for baraat & couple entry",
+        "Full HD edited wedding film & 3-minute Instagram teaser",
+        "Premium 40-page hardcover leather photo album"
+      ]
+    },
+    {
+      "id": "srv-dj",
+      "name": "DJ & Sound System",
+      "category": "Entertainment",
+      "pricingType": "fixed",
+      "price": 15000,
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80",
+      "description": "High-wattage digital JBL concert line arrays, wireless roving microphones, truss moving heads, fog machines, and professional Bollywood wedding DJ.",
+      "includedItems": [
+        "Professional Club / Wedding DJ with curated playlists",
+        "High-output subwoofers and line array speakers",
+        "Moving-head beam lights and LED strobe effects",
+        "Heavy dry-ice low fog machine for bride & groom entry"
+      ]
+    },
+    {
+      "id": "srv-live",
+      "name": "Live Entertainment & Band",
+      "category": "Entertainment",
+      "pricingType": "fixed",
+      "price": 18000,
+      "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
+      "description": "Soulful Sufi / Bollywood live acoustic singers, dhol troupe for energetic baraat welcomes, or classical shehnai artists.",
+      "includedItems": [
+        "4-piece live acoustic band or traditional Shehnai/Nagada ensemble",
+        "High-energy Punjabi Dhol performers for couple/baraat entry",
+        "Dedicated acoustic sound engineer and monitors"
+      ]
+    },
+    {
+      "id": "srv-drinks",
+      "name": "Welcome Drinks Counter",
+      "category": "Hospitality",
+      "pricingType": "fixed",
+      "price": 8000,
+      "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
+      "description": "Artisanal mocktail and cold brew station with live flare mixologists serving welcome refreshers upon guest arrival.",
+      "includedItems": [
+        "Live flair mixologist and 2 uniformed attendants",
+        "4 signature mocktails (Virgin Mojito, Blue Curacao, Kesar Pista, Guava Chilli)",
+        "Gourmet glassware, edible garnishes, and fruit skewers"
+      ]
+    },
+    {
+      "id": "srv-valet",
+      "name": "Valet Parking & Chauffeur Care",
+      "category": "Logistics",
+      "pricingType": "fixed",
+      "price": 5000,
+      "image": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80",
+      "description": "Professional uniformed valet parking drivers, digital SMS token retrieval system, and dedicated guest vehicle traffic controllers.",
+      "includedItems": [
+        "6 professional vetted uniformed valet drivers",
+        "Digital barcode / SMS parking ticket tokens",
+        "Dedicated parking lane marshals and umbrella escort service"
+      ]
+    },
+    {
+      "id": "srv-mehndi",
+      "name": "Mehndi Artist Team",
+      "category": "Beauty",
+      "pricingType": "fixed",
+      "price": 10000,
+      "image": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+      "description": "Premier bridal henna specialist and assistant henna artists applying organic dark stain Rajasthani/Arabic designs for bride and guests.",
+      "includedItems": [
+        "Exclusive Bridal Henna (hands up to elbows & feet)",
+        "3 Assistant artists for up to 30 wedding guests",
+        "100% organic natural henna cones with essential clove oil"
+      ]
+    },
+    {
+      "id": "srv-photobooth",
+      "name": "360° Video & Selfie Booth",
+      "category": "Fun & Memories",
+      "pricingType": "fixed",
+      "price": 12000,
+      "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
+      "description": "Motorized 360-degree rotating video platform with slow-motion effects, custom event logo branding overlay, and instant QR download.",
+      "includedItems": [
+        "Slow-motion 360 rotating arm platform with ring light",
+        "Instant QR code air-drop video download kiosk for all guests",
+        "Fun wedding prop collection (sunglasses, signs, boas)",
+        "On-site technical operator throughout the evening"
+      ]
+    },
+    {
+      "id": "srv-planner",
+      "name": "Dedicated Event Manager",
+      "category": "Coordination",
+      "pricingType": "fixed",
+      "price": 15000,
+      "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
+      "description": "An experienced SurziRaj wedding coordinator managing timelines, vendor coordination, family ushering, and stage ceremonies.",
+      "includedItems": [
+        "Pre-event coordination calls and minute-by-minute itinerary planning",
+        "On-site management of caterers, decorators, and stage entries",
+        "VIP guest hospitality ushering and emergency backup kit"
+      ]
+    },
+    {
+      "id": "srv-bridal",
+      "name": "Royal Bridal Lounge Suite",
+      "category": "Hospitality",
+      "pricingType": "fixed",
+      "price": 10000,
+      "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80",
+      "description": "Dedicated air-conditioned private executive suite equipped with professional makeup vanity mirrors, attached shower, and butler service.",
+      "includedItems": [
+        "Hollywood illuminated makeup vanity mirror with high CRI lighting",
+        "Private luxury restroom with fresh towels and amenities",
+        "Complimentary refreshment tray and private lounge sofa"
+      ]
+    }
+  ],
+  "siteSettings": {
+    "brandName": "Surziraj",
+    "tagline": "Where Dreams Meet Celebrations",
+    "announcementText": "Bookings Open for 2026 - 2027 Wedding Muhurats",
+    "heroTitle": "Celebrate Moments",
+    "heroHighlight": "That Last Forever",
+    "heroSubtitle": "Premium Marriage Halls, Delicious Catering & Complete Event Management — All Under One Roof.",
+    "heroImage": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=80",
+    "hotlinePhone": "+91 98765 43210",
+    "contactEmail": "info@surziraj.com",
+    "address": "123 Celebration Road, Near Royal Enclave, Your City, India",
+    "businessHours": "Mon - Sun: 9:00 AM - 9:00 PM",
+    "logoUrl": "/uploads/surjiraj_logo_transparent.png",
+    "headerSubBrand": "Marriage Lawn",
+    "showBrandNameInHeader": false,
+    "showSubBrandInHeader": false,
+    "showHeaderTagline": false,
+    "headerMenu": [
+      {
+        "id": "nav-home",
+        "label": "Home",
+        "targetTab": "home",
+        "icon": "home",
+        "subtitle": "Welcome & Highlights",
+        "badge": "Main",
+        "visible": true,
+        "sortOrder": 1
+      },
+      {
+        "id": "nav-venues",
+        "label": "Venues",
+        "targetTab": "venues",
+        "icon": "venues",
+        "subtitle": "Halls, Lawns & Lounges",
+        "badge": "Spaces",
+        "visible": true,
+        "sortOrder": 2
+      },
+      {
+        "id": "nav-catering",
+        "label": "Catering",
+        "targetTab": "catering",
+        "icon": "catering",
+        "subtitle": "Royal Wedding Menus",
+        "badge": "Feasts",
+        "visible": true,
+        "sortOrder": 3
+      },
+      {
+        "id": "nav-events",
+        "label": "Event Management",
+        "targetTab": "event-management",
+        "icon": "event-management",
+        "subtitle": "Mandap, Decor & Lighting",
+        "badge": "Turnkey",
+        "visible": true,
+        "sortOrder": 4
+      },
+      {
+        "id": "nav-gallery",
+        "label": "Gallery",
+        "targetTab": "gallery",
+        "icon": "gallery",
+        "subtitle": "Real Wedding Memories",
+        "badge": "Photos",
+        "visible": true,
+        "sortOrder": 5
+      },
+      {
+        "id": "nav-about",
+        "label": "About",
+        "targetTab": "about",
+        "icon": "about",
+        "subtitle": "Our Heritage & 10+ Yrs",
+        "badge": "Heritage",
+        "visible": true,
+        "sortOrder": 6
+      },
+      {
+        "id": "nav-contact",
+        "label": "Contact",
+        "targetTab": "contact",
+        "icon": "contact",
+        "subtitle": "Site Visits & Inquiries",
+        "badge": "Visit",
+        "visible": true,
+        "sortOrder": 7
+      }
+    ],
+    "updatedAt": "2026-12-19T05:02:51.428Z"
+  },
+  "bookings": [
+    {
+      "id": "b-1",
+      "bookingNumber": "SR20261225-001",
+      "userId": "usr-santosh",
+      "venueId": "venue-1",
+      "venueName": "Royal Grand Hall",
+      "venueImage": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+      "venueType": "Indoor Hall",
+      "eventType": "Wedding",
+      "eventName": "Rahul & Priya Wedding",
+      "eventDate": "2026-12-25",
+      "startTime": "9:00 AM",
+      "endTime": "11:00 PM",
+      "guestCount": 250,
+      "seatingArrangement": "Theatre Style",
+      "occasionType": "Traditional",
+      "specialRequests": "Special stage decoration, flower shower on entry, vegetarian counter preference.",
+      "cateringPackageId": "pkg-royal",
+      "cateringPackageName": "Royal Package (Premium Wedding Menu)",
+      "cateringPricePerGuest": 850,
+      "services": [
+        {
+          "serviceId": "srv-decor",
+          "serviceName": "Decoration Package (Floral & Thematic)",
+          "price": 25000
+        }
+      ],
+      "venueCharges": 75000,
+      "cateringCharges": 212500,
+      "servicesCharges": 25000,
+      "subtotal": 312500,
+      "discount": 0,
+      "taxAmount": 56250,
+      "totalAmount": 368750,
+      "amountPaid": 110625,
+      "amountDue": 258125,
+      "paymentOption": "advance_30",
+      "status": "Upcoming",
+      "paymentStatus": "Advance Paid",
+      "paymentMethod": "UPI",
+      "paymentReference": "PAY1234567890",
+      "createdAt": "2026-09-15 16:30",
+      "bookedOnDate": "15 Sep 2026, 04:30 PM",
+      "customerName": "Santosh Singh",
+      "customerEmail": "santosh@example.com",
+      "customerPhone": "+91 98765 43210",
+      "customerAddress": "123 Celebration Road, Your City, India"
+    },
+    {
+      "id": "b-2",
+      "bookingNumber": "SRM20260214003",
+      "userId": "usr-santosh",
+      "venueId": "venue-7",
+      "venueName": "Emerald Lawn",
+      "venueImage": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+      "venueType": "Outdoor Lawn",
+      "eventType": "Birthday Party",
+      "eventName": "Grand Birthday & Anniversary Gala",
+      "eventDate": "2026-02-14",
+      "startTime": "6:00 PM",
+      "endTime": "11:00 PM",
+      "guestCount": 150,
+      "seatingArrangement": "Cluster / Round Tables",
+      "occasionType": "Celebration",
+      "cateringPackageId": "pkg-trad",
+      "cateringPackageName": "Traditional Buffet Feast",
+      "cateringPricePerGuest": 800,
+      "services": [
+        {
+          "serviceId": "srv-decor",
+          "serviceName": "Lawn Lighting & Floral Canopy",
+          "price": 25000
+        },
+        {
+          "serviceId": "srv-dj",
+          "serviceName": "DJ & Sound System",
+          "price": 15000
+        }
+      ],
+      "venueCharges": 95000,
+      "cateringCharges": 120000,
+      "servicesCharges": 40000,
+      "subtotal": 255000,
+      "discount": 10000,
+      "taxAmount": 40000,
+      "totalAmount": 285000,
+      "amountPaid": 100000,
+      "amountDue": 185000,
+      "paymentOption": "advance_30",
+      "status": "Upcoming",
+      "paymentStatus": "Advance Paid",
+      "paymentMethod": "Credit/Debit Card",
+      "paymentReference": "TXN89456123",
+      "createdAt": "2025-12-05 11:20",
+      "bookedOnDate": "05 Dec 2025, 11:20 AM",
+      "customerName": "Santosh Singh",
+      "customerEmail": "santosh@example.com",
+      "customerPhone": "+91 98765 43210",
+      "customerAddress": "123 Celebration Road, Your City, India"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-santosh",
+      "name": "Santosh Singh",
+      "email": "santosh@example.com",
+      "phone": "+91 98765 43210",
+      "city": "Jaipur",
+      "address": "123 Celebration Road, Near Royal Enclave, Jaipur",
+      "isVerified": true,
+      "verificationStatus": "Verified",
+      "accountStatus": "Active",
+      "idProofType": "Aadhaar",
+      "idProofNumber": "XXXX-XXXX-4821",
+      "registeredAt": "2025-01-12T09:30:00.000Z",
+      "verifiedAt": "2025-01-13T11:15:00.000Z",
+      "notes": "Repeat premium customer with confirmed wedding and anniversary bookings."
+    },
+    {
+      "id": "usr-priya",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.com",
+      "phone": "+91 98290 11223",
+      "city": "Udaipur",
+      "address": "45 Lakeview Colony, Fatehpura, Udaipur",
+      "isVerified": true,
+      "verificationStatus": "Verified",
+      "accountStatus": "Active",
+      "idProofType": "PAN",
+      "idProofNumber": "XXXXX4912K",
+      "registeredAt": "2026-02-18T14:20:00.000Z",
+      "verifiedAt": "2026-02-19T10:05:00.000Z",
+      "notes": "Identity and phone verified via call."
+    },
+    {
+      "id": "usr-arjun",
+      "name": "Arjun Mehta",
+      "email": "arjun.mehta@example.com",
+      "phone": "+91 97845 66778",
+      "city": "Jaipur",
+      "address": "18 Malviya Nagar Sector 4, Jaipur",
+      "isVerified": false,
+      "verificationStatus": "Pending",
+      "accountStatus": "Active",
+      "idProofType": "Aadhaar",
+      "idProofNumber": "XXXX-XXXX-9034",
+      "registeredAt": "2026-11-28T16:45:00.000Z",
+      "notes": "New registration awaiting admin document verification."
+    },
+    {
+      "id": "usr-neha",
+      "name": "Neha Verma",
+      "email": "neha.verma@example.com",
+      "phone": "+91 96102 33445",
+      "city": "Jodhpur",
+      "address": "72 Shastri Nagar, Jodhpur",
+      "isVerified": false,
+      "verificationStatus": "Rejected",
+      "accountStatus": "Active",
+      "idProofType": "Driving License",
+      "idProofNumber": "RJ14-XXXX-2219",
+      "registeredAt": "2026-10-05T12:10:00.000Z",
+      "notes": "Unclear ID copy submitted; requested re-upload."
+    }
+  ],
+  "cateringVendors": [
+    {
+      "id": "catv-1",
+      "businessName": "Royal Heritage Caterers",
+      "ownerName": "Mahesh Khandelwal",
+      "phone": "+91 98290 55441",
+      "alternatePhone": "+91 98290 55442",
+      "email": "royalheritage.catering@example.com",
+      "city": "Jaipur",
+      "address": "Plot 14, C-Scheme Food Park, Jaipur",
+      "specialties": [
+        "Rajasthani Royal",
+        "North Indian",
+        "Live Chaat",
+        "Mithai Counter"
+      ],
+      "dietaryType": "Pure Veg",
+      "pricePerPlateMin": 650,
+      "pricePerPlateMax": 1450,
+      "minGuests": 100,
+      "maxGuests": 2000,
+      "experienceYears": 18,
+      "fssaiLicense": "12224026001189",
+      "rating": 4.9,
+      "isVerified": true,
+      "status": "Active",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80",
+      "notes": "Primary partner for grand weddings and traditional Marwari thali spreads.",
+      "createdAt": "2026-08-10T09:00:00.000Z",
+      "updatedAt": "2026-09-12T10:30:00.000Z"
+    },
+    {
+      "id": "catv-2",
+      "businessName": "Saffron & Spice Banquets",
+      "ownerName": "Imran Qureshi",
+      "phone": "+91 99501 77882",
+      "email": "saffronspice@example.com",
+      "city": "Jaipur",
+      "address": "88 MI Road, Near Panch Batti, Jaipur",
+      "specialties": [
+        "Mughlai",
+        "Awadhi Biryani",
+        "Tandoor Live Grill",
+        "Desserts"
+      ],
+      "dietaryType": "Both Veg & Non-Veg",
+      "pricePerPlateMin": 800,
+      "pricePerPlateMax": 1850,
+      "minGuests": 150,
+      "maxGuests": 1500,
+      "experienceYears": 14,
+      "fssaiLicense": "12224026004420",
+      "rating": 4.8,
+      "isVerified": true,
+      "status": "Active",
+      "featured": true,
+      "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=80",
+      "notes": "Separate veg and non-veg kitchen setups available for large receptions.",
+      "createdAt": "2026-08-22T11:15:00.000Z",
+      "updatedAt": "2026-09-20T15:00:00.000Z"
+    },
+    {
+      "id": "catv-3",
+      "businessName": "Dakshin Delights Catering",
+      "ownerName": "Karthik Nair",
+      "phone": "+91 97990 12398",
+      "email": "dakshindelights@example.com",
+      "city": "Udaipur",
+      "address": "21 Hiran Magri Sector 11, Udaipur",
+      "specialties": [
+        "South Indian",
+        "Continental",
+        "Live Dosa Bar",
+        "Filter Coffee"
+      ],
+      "dietaryType": "Pure Veg",
+      "pricePerPlateMin": 550,
+      "pricePerPlateMax": 1100,
+      "minGuests": 75,
+      "maxGuests": 800,
+      "experienceYears": 9,
+      "fssaiLicense": "12225031000914",
+      "rating": 4.6,
+      "isVerified": false,
+      "status": "Pending",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+      "notes": "FSSAI renewal copy received; awaiting kitchen inspection approval.",
+      "createdAt": "2026-11-15T13:40:00.000Z",
+      "updatedAt": "2026-11-15T13:40:00.000Z"
+    }
+  ]
+}
