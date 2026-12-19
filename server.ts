@@ -36,7 +36,9 @@ import type {
   VerificationStatus,
 } from './src/types/index.ts';
 
-const __filename = fileURLToPath(import.meta.url);
+// Netlify Functions bundle this file as CommonJS, where `import.meta.url` is undefined.
+const __filename =
+  typeof import.meta.url === 'string' ? fileURLToPath(import.meta.url) : path.resolve(process.cwd(), 'server.ts');
 const __dirname = path.dirname(__filename);
 const IS_NETLIFY = process.env.NETLIFY === 'true' || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
 const PROJECT_ROOT = IS_NETLIFY
